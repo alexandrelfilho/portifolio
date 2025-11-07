@@ -7,20 +7,25 @@
 body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
-    background-color: #f4f4f9;
-    color: #333;
+    background-color: #000000; /* Fundo Escuro Quase Preto */
+    color: #FFFFFF; /* BRANCO PURO (Fonte) */
     padding: 20px;
 }
 
-.perfil-container {
+.perfil-container,
+.projeto {
     display: flex;
     align-items: center;
     max-width: 900px;
     margin: 40px auto;
     padding: 30px;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    background-color: #1e1e1e; /* Fundo dos Cartões Escuro */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5); 
     border-radius: 10px;
+}
+
+.perfil-container {
+    margin: 40px auto;
 }
 
 .foto-perfil img {
@@ -29,11 +34,11 @@ body {
     border-radius: 50%;
     object-fit: cover;
     margin-right: 30px;
-    border: 5px solid #007bff;
+    border: 5px solid #ffffff; /* Borda Azul Brilhante */
 }
 
 .informacoes-perfil h1 {
-    color: #007bff;
+    color: #ffffff; /* Títulos em Azul Brilhante */
     margin-bottom: 5px;
 }
 
@@ -48,19 +53,15 @@ body {
 
 .projetos-container h2 {
     text-align: center;
-    color: #007bff;
+    color: #ffffff; /* Títulos em Azul Brilhante */
     margin-bottom: 40px;
     font-size: 2em;
 }
 
 .projeto {
-    display: flex;
-    align-items: center;
     margin-bottom: 60px;
     padding: 20px;
-    background-color: #fff;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    border-radius: 8px;
+    box-shadow: 0 2px 5px rgb(0, 0, 0);
 }
 
 .projeto-imagem {
@@ -81,7 +82,7 @@ body {
 }
 
 .projeto-descricao h3 {
-    color: #333;
+    color: #ffffff; /* Títulos dos Projetos em Azul Brilhante */
     margin-bottom: 10px;
 }
 
@@ -89,15 +90,16 @@ body {
     display: inline-block;
     margin-top: 15px;
     padding: 8px 15px;
-    background-color: #007bff;
-    color: white;
+    background-color: #000000;
+    color: #ffffff; /* Texto do botão escuro para contraste */
     text-decoration: none;
     border-radius: 5px;
     transition: background-color 0.3s;
+    font-weight: bold;
 }
 
 .projeto-descricao a:hover {
-    background-color: #0056b3;
+    background-color: #0077cc;
 }
 
 .projeto:nth-child(even) {
