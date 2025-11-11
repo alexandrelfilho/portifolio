@@ -70,7 +70,7 @@ body {
 }
 
 .projeto-imagem img {
-    width: 100%;
+    width: 95%;
     height: auto;
     border-radius: 5px;
     display: block;
@@ -81,30 +81,49 @@ body {
     padding: 15px;
 }
 
-.projeto-descricao h3 {
-    color: #ffffff; /* Títulos dos Projetos em Azul Brilhante */
-    margin-bottom: 10px;
+/* NOVO ESTILO: Para o link que funciona como título e botão */
+.projeto-descricao .titulo-e-botao {
+    /* Estilo para parecer um título h3 */
+    color: #ffffff;
+    font-size: 1.17em; /* Tamanho de um h3 padrão */
+    font-weight: bold;
+    text-decoration: none;
+    
+    /* Estilo de botão */
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #000000;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    margin-bottom: 30px; /* Espaço após o "título-botão" */
 }
 
-.projeto-descricao a {
+.projeto-descricao .titulo-e-botao:hover {
+    background-color: #252525;
+}
+
+/* Estilo para os links/botões que NÃO são o título */
+.projeto-descricao a:not(.titulo-e-botao) {
     display: inline-block;
     margin-top: 15px;
     padding: 8px 15px;
     background-color: #000000;
-    color: #ffffff; /* Texto do botão escuro para contraste */
+    color: #ffffff; 
     text-decoration: none;
     border-radius: 5px;
     transition: background-color 0.3s;
     font-weight: bold;
 }
 
-.projeto-descricao a:hover {
-    background-color: #0077cc;
+.projeto-descricao a:not(.titulo-e-botao):hover {
+    background-color: #ffffff;
 }
 
+/* REGRA REINTRODUZIDA: Inverte o layout para projetos pares (2º, 4º, etc.) */
 .projeto:nth-child(even) {
     flex-direction: row-reverse; 
 }
+
 
 @media (max-width: 768px) {
     .perfil-container,
@@ -118,6 +137,8 @@ body {
         margin-bottom: 20px;
     }
 
+    /* REGRA REINTRODUZIDA: Garante que a inversão não aconteça no mobile, 
+       mantendo a ordem vertical (imagem em cima, texto embaixo) */
     .projeto:nth-child(even) {
         flex-direction: column; 
     }
