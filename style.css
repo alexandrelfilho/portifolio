@@ -28,12 +28,22 @@ body {
     margin: 40px auto;
 }
 
+/* NOVO BLOCO: Define a coluna esquerda (Avatar + Botões) */
+.perfil-left {
+    display: flex;
+    flex-direction: column; /* Empilha o avatar e os links verticalmente */
+    align-items: center; /* Centraliza o avatar e os botões na coluna */
+    margin-right: 30px; /* Mantém o espaçamento para a coluna de informações */
+}
+
 .foto-perfil img {
     width: 150px;
     height: 150px;
     border-radius: 50%;
     object-fit: cover;
-    margin-right: 30px;
+    /* ALTERADO: Margem horizontal removida, adicionada margem vertical */
+    margin-right: 0; 
+    margin-bottom: 20px; /* Espaço entre a foto e os botões */
     border: 5px solid #ffffff; /* Borda Azul Brilhante */
 }
 
@@ -124,6 +134,50 @@ body {
     flex-direction: row-reverse; 
 }
 
+/* NOVO CSS PARA BOTÕES SOCIAIS */
+.social-links {
+    display: flex; /* Alinha os ícones lado a lado */
+    gap: 10px; /* Espaço entre os ícones */
+    /* REMOVIDO: margin-top, pois o espaçamento vertical agora vem do .foto-perfil img */
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px; /* Botão com 45px */
+    height: 45px; /* Botão com 45px */
+    background-color: #FFFFFF; /* Fundo Branco */
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.social-links a:hover {
+    background-color: #FFFFFF; 
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7); /* Efeito Brilho */
+}
+
+.social-links img {
+    /* ESTILO GERAL (LinkedIn e E-mail): Borda mínima de 0.5px */
+    width: 44px; 
+    height: 44px; 
+}
+
+/* ESTILO ESPECÍFICO (WhatsApp - 2º filho) */
+.social-links a:nth-child(2) img {
+    /* Valor atual para borda mais grossa no WhatsApp */
+    width: 33px;
+    height: 33px;
+}
+
+/* ESTILO ESPECÍFICO (WhatsApp - 2º filho) */
+.social-links a:nth-child(3) img {
+    /* Valor atual para borda mais grossa no WhatsApp */
+    width: 33px;
+    height: 33px;
+}
+/* FIM NOVO CSS PARA BOTÕES SOCIAIS */
+
 
 @media (max-width: 768px) {
     .perfil-container,
@@ -131,10 +185,15 @@ body {
         flex-direction: column;
         text-align: center;
     }
+    
+    .social-links {
+        justify-content: center; /* Centraliza os ícones no mobile */
+    }
 
-    .foto-perfil {
+    /* NOVO BLOCO: Remove a margem lateral do container esquerdo no mobile */
+    .perfil-left {
         margin-right: 0;
-        margin-bottom: 20px;
+        margin-bottom: 20px; /* Adiciona espaço para o bloco de informações abaixo */
     }
 
     /* REGRA REINTRODUZIDA: Garante que a inversão não aconteça no mobile, 
